@@ -51,7 +51,7 @@ class RideViewSet(
         )
         return qs
 
-    def get_query_params(self) -> Iterable[str]:
+    def get_query_params(self) -> tuple:
         month = self.request.query_params.get("month")
         year = self.request.query_params.get("year")
         ride_type = self.request.query_params.get("type")

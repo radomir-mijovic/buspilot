@@ -3,7 +3,7 @@ from typing import Any
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import models
-from django.forms import BaseModelForm
+from django.forms import BaseModelForm, ModelForm
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
@@ -67,6 +67,10 @@ class RideCreateView(
         form.instance.company = self.company
         form.save()
         return redirect("ride:ride_list")
+
+    def form_invalid(self, form: ModelForm) -> HttpResponse:
+        #logger.warning(form.errors.as_json())
+        return super().form_invalid(form)
 
 
 @method_decorator(

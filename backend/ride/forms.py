@@ -44,8 +44,16 @@ class RideForm(forms.ModelForm):
                 attrs={
                     "class": "form-control",
                     "id": "description",
-                    "rows": 3,
+                    "rows": 8,
                     "placeholder": "Unesite opis vožnje...",
+                }
+            ),
+            "note": forms.Textarea(
+                attrs={
+                    "class": "form-control",
+                    "id": "note",
+                    "rows": 6,
+                    "placeholder": "Unesite note",
                 }
             ),
             "ride_type": forms.Select(
@@ -95,11 +103,58 @@ class RideForm(forms.ModelForm):
                     "autocomplete": "off",
                 },
             ),
-            "is_all_day": forms.CheckboxInput(
+            "is_invoiced": forms.CheckboxInput(
                 attrs={
                     "class": "form-check-input",
-                    "id": "is_all_day",
+                    "id": "is_invoiced",
                     "role": "switch",
+                }
+            ),
+            "is_paid": forms.CheckboxInput(
+                attrs={
+                    "class": "form-check-input",
+                    "id": "is_paid",
+                    "role": "switch",
+                }
+            ),
+            "expenses": forms.NumberInput(
+                attrs={
+                    "class": "form-control",
+                    "id": "expenses",
+                    "placeholder": "Npr: Podgorica",
+                }
+            ),
+            "price": forms.NumberInput(
+                attrs={
+                    "class": "form-control",
+                    "id": "price",
+                    "placeholder": "100, 200, 300 ...",
+                }
+            ),
+            "payment_type": forms.Select(
+                attrs={
+                    "class": "form-select",
+                },
+            ),
+            "bus_type": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                    "id": "bus_type",
+                    "placeholder": "Unesite vrstu autobusa",
+                }
+            ),
+            "ride_km": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                    "id": "ride_km",
+                    "placeholder": "Dogovoreni km",
+                }
+            ),
+            "passengers_num": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                    "id": "passengers_num",
+                    "placeholder": "50",
                 }
             ),
             "vehicles": forms.SelectMultiple(

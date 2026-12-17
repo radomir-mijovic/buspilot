@@ -15,7 +15,6 @@
                 {% endblock pagetitle %}
                 <p class="bp-ptitle" data-key="t-rides-list">Pregled vožnji</p>
                 <div class="bp-card" id="orderList">
-                    {# ---- header ---- #}
                     <div class="bp-card__head">
                         <h5 class="bp-card__title" data-key="t-all-rides">Sve vožnje</h5>
                         <a href="{% url 'ride:ride_create' %}"
@@ -30,8 +29,7 @@
                             <span data-key="t-new-ride">Nova vožnja</span>
                         </a>
                     </div>
-                    {# ---- filter tabs (data-filter kept for rides-list.js) ---- #}
-                    <ul class="bp-tabs nav nav-tabs-custom" role="tablist">
+                    <!-- <ul class="bp-tabs nav nav-tabs-custom" role="tablist">
                         <li class="nav-item">
                             <a class="bp-tab nav-link active All"
                                data-filter="all"
@@ -72,8 +70,7 @@
                                role="tab"
                                aria-selected="false"><span data-key="t-round-tours">Kružne ture</span> <span class="bp-tab__n">{{ round_tours_count }}</span></a>
                         </li>
-                    </ul>
-                    {# ---- table ---- #}
+                    </ul> -->
                     <div class="bp-tw">{% include "partials/rides-table.html" %}</div>
                 </div>
                 {% include "partials/delete-ride-modal.html" %}

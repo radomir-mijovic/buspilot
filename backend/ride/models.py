@@ -13,6 +13,11 @@ class RideTypeChoices(models.IntegerChoices):
     ROUND_TOUR = constants.ROUND_TOUR, _("Round Tour")
 
 
+class PaymentType(models.IntegerChoices):
+    CASH = constants.CASH, _("Cash")
+    INVOICE = constants.INVOICE, _("Invoice")
+
+
 class RideQueryManager(models.Model):
     rides = managers.RideDateManager()
     lines = managers.RideLineManager()
@@ -57,25 +62,43 @@ class Ride(
         blank=True,
         null=True,
         on_delete=models.SET_NULL,
-        related_name="rides"
+        related_name="rides",
     )
+    bus_type = models.CharField(max_length=100, blank=True)
     confirmed_by = models.ManyToManyField(
         "driver.Driver",
         blank=True,
         related_name="confirmed_rides",
     )
-    is_all_day = models.BooleanField(default=False)
-    is_confirmed = models.BooleanField(default=False)
     company = models.ForeignKey(
         "company.Company",
         on_delete=models.CASCADE,
         related_name="rides",
     )
     description = models.TextField(blank=True)
+    is_all_day = models.BooleanField(default=False)
+    is_confirmed = models.BooleanField(default=False)
+    is_invoiced = models.BooleanField(default=False)
+    is_paid = models.BooleanField(default=False)
+    expenses = models.DecimalField(
+        blank=True, decimal_places=2, max_digits=8, default=0
+    )
+    note = models.TextField(blank=True)
+    payment_type = models.PositiveSmallIntegerField(
+        choices=PaymentType, blank=True, default=100
+    )
+    passengers_num = models.CharField(max_length=100, blank=True)
+    price = models.DecimalField(
+        blank=True,
+        decimal_places=2,
+        max_digits=8,
+        default=0,
+    )
     ride_type = models.PositiveSmallIntegerField(
         choices=RideTypeChoices,
         blank=True,
     )
+    ride_km = models.CharField(max_length=100, blank=True)
     title = models.CharField(max_length=255)
 
     objects = models.Manager()

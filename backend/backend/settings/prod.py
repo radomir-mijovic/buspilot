@@ -21,3 +21,12 @@ DJANGO_VITE = {
         "manifest_path": BASE_DIR / "static" / "manifest.json",
     },
 }
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.ManifestStaticFilesStorage",
+    },
+}
