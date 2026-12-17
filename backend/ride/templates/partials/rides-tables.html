@@ -1,47 +1,125 @@
 <div class="bp-grip">
-    <div class="table-head">
-        <div data-key="t-id">ID</div>
-        <div data-key="t-departure">Polazak</div>
-        <div data-key="t-name">Naziv</div>
-        <div data-key="t-description">Opis</div>
-        <div data-key="t-note">Note</div>
-        <div data-key="t-price">Cijena</div>
-        <div data-key="t-action">Akcija</div>
-    </div>
     {% for ride in rides %}
-        <div class="table-head table-row">
-            <div class="row-item">{{ ride.id }}</div>
-            <div class="row-item">{{ ride.start_date }}</div>
-            <div class="ride row-item">{{ ride.title }}</div>
-            <div class="bp-pre row-item">{{ ride.description }}</div>
-            <div class="bp-pre row-item">{{ ride.note }}</div>
-            <div class="row-item">{{ ride.price }}</div>
-            <div class="bp-acts row-item">
-                <a class="bp-iact bp-iact--view"
-                   href="{% url 'ride:ride_update' ride.id %}"
-                   aria-label="Prikaži">
+        <div class="tb-card">
+            <div class="card__header">
+                <h5 class="no__margin">{{ ride.title }}</h5>
+                <p class="no__margin">
                     <svg viewBox="0 0 24 24"
+                         width="18"
+                         height="18"
                          fill="none"
                          stroke="currentColor"
-                         stroke-width="1.7">
-                        <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
-                        <circle cx="12" cy="12" r="2.6" />
+                         stroke-width="1.8"
+                         aria-hidden="true">
+                        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+                        <path d="M3.5 10h17M8 3v4M16 3v4" stroke-linecap="round" />
+                        <circle cx="8" cy="14" r=".9" fill="currentColor" /><circle cx="12" cy="14" r=".9" fill="currentColor" /><circle cx="16" cy="14" r=".9" fill="currentColor" />
                     </svg>
-                </a>
-                <button type="button"
-                        class="bp-iact bp-iact--del remove-item-btn"
-                        data-bs-toggle="modal"
-                        data-bs-target="#deleteRideModal"
-                        data-id="{{ ride.id }}"
-                        data-delete-url="{% url 'ride:ride_delete' ride.id %}"
-                        aria-label="Obriši">
+                    {{ ride.start_date }} - {{ ride.end_date }}
+                </p>
+                <h6>{{ ride.agency }}</h6>
+            </div>
+            <div class="info-container">
+                <div class="info-text">{{ ride.description }}</div>
+                <div class="info-text">{{ ride.note }}</div>
+                <div>
+                    <p>Cijena</p>
+                    <h5>{{ ride.price }} €</h5>
+                </div>
+                <div class="bp-acts">
+                    <a class="bp-iact bp-iact--view"
+                       href="{% url 'ride:ride_update' ride.id %}"
+                       aria-label="Prikaži">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7">
+                            <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+                            <circle cx="12" cy="12" r="2.6" />
+                        </svg>
+                    </a>
+                    <button type="button"
+                            class="bp-iact bp-iact--del remove-item-btn"
+                            data-bs-toggle="modal"
+                            data-bs-target="#deleteRideModal"
+                            data-id="{{ ride.id }}"
+                            data-delete-url="{% url 'ride:ride_delete' ride.id %}"
+                            aria-label="Obriši">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7">
+                            <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="ride-info-container">
+                <p class="no__margin">
                     <svg viewBox="0 0 24 24"
+                         width="18"
+                         height="18"
                          fill="none"
                          stroke="currentColor"
-                         stroke-width="1.7">
-                        <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13" />
+                         stroke-width="1.8"
+                         aria-hidden="true">
+                        <rect x="4" y="3.5" width="16" height="14" rx="3" />
+                        <path d="M4 11h16M7.5 17.5V20M16.5 17.5V20" />
+                        <circle cx="8" cy="14.3" r=".9" fill="currentColor" /><circle cx="16" cy="14.3" r=".9" fill="currentColor" />
                     </svg>
-                </button>
+                    <strong>{{ ride.bus_type }}</strong>
+                </p>
+                <p class="no__margin ride__p">
+                    <svg viewBox="0 0 24 24"
+                         width="18"
+                         height="18"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         aria-hidden="true">
+                        <circle cx="9" cy="8" r="3.2" />
+                        <path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.2a3 3 0 0 1 0 5.6M17.5 14.3c1.7.6 2.8 2.2 3 4.7" stroke-linecap="round" />
+                    </svg>
+                    <strong>{{ ride.passengers_num }}</strong>
+                </p>
+                <p class="no__margin">
+                    <svg viewBox="0 0 24 24"
+                         width="14"
+                         height="14"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         aria-hidden="true">
+                        <circle cx="6" cy="18" r="2.2" />
+                        <path d="M18 11.5s-3.5-3.2-3.5-5.9a3.5 3.5 0 0 1 7 0c0 2.7-3.5 5.9-3.5 5.9z" />
+                        <circle cx="18" cy="5.7" r="1" fill="currentColor" />
+                        <path d="M8.2 18H15a3 3 0 0 0 0-6h-4a3 3 0 0 1-3-3" stroke-linecap="round" stroke-dasharray="2 2.5" />
+                    </svg>
+                    {% if ride.ride_km %}
+                        <strong>{{ ride.ride_km }} km</strong>
+                    {% else %}
+                        <strong>-</strong>
+                    {% endif %}
+                </p>
+            </div>
+            <div class="ride-info-container">
+                <p class="no__margin">
+                    Fakturisano <strong>{{ ride.is_invoiced|yesno:"Da,Ne" }}</strong>
+                </p>
+                <p class="no__margin">
+                    Placeno <strong>{{ ride.is_paid|yesno:"Da,Ne" }}</strong>
+                </p>
+                <p class="no__margin">
+                    Vrsta placanja
+                    {% if ride.payment_type == 100 %}
+                        <strong>Kes</strong>
+                    {% else %}
+                        <strong>Preko racuna</strong>
+                    {% endif %}
+                </p>
+                <p class="no__margin">
+                    Troskovi <strong>{{ ride.expenses }}</strong>
+                </p>
             </div>
         </div>
     {% endfor %}
