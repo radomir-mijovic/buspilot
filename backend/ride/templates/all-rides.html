@@ -10,39 +10,52 @@
     <div class="main-page-wrapper">
         <div class="container-fluid">
             <p class="bp-ptitle" data-key="t-rides-list">Pregled vožnji</p>
-            <div class="bp-card" id="orderList">
-                <div class="bp-card__head">
-                    <h5 class="bp-card__title" data-key="t-all-rides">Sve vožnje</h5>
-                    <a href="{% url 'ride:ride_create' %}"
-                       class="bp-btn bp-btn--primary add-btn"
-                       id="create-btn">
-                        <svg viewBox="0 0 24 24"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="2">
-                            <path d="M12 5v14M5 12h14" stroke-linecap="round" />
-                        </svg>
-                        <span data-key="t-new-ride">Nova vožnja</span>
-                    </a>
+            <div class="card-layout">
+                <div class="bp-card" id="orderList">
+                    <div class="bp-card__head">
+                        <h5 class="bp-card__title" data-key="t-all-rides">Sve vožnje</h5>
+                        <a href="{% url 'ride:ride_create' %}"
+                           class="bp-btn bp-btn--primary add-btn"
+                           id="create-btn">
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2">
+                                <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+                            </svg>
+                            <span data-key="t-new-ride">Nova vožnja</span>
+                        </a>
+                    </div>
+                    <form method="get" class="bp-filter">
+                        <div class="bp-filter__inner">
+                            <div class="bp-filter__search">
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8">
+                                    <circle cx="11" cy="11" r="7" />
+                                    <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+                                </svg>
+                                {{ filter_form.q }}
+                            </div>
+                            {{ filter_form.agency }}
+                            {{ filter_form.month }}
+                            <div class="form-check form-switch bp-filter__switch">
+                                {{ filter_form.is_paid }}
+                                <label class="form-check-label" for="filter-is-paid">{{ filter_form.is_paid.label }}</label>
+                            </div>
+                            <div class="form-check form-switch bp-filter__switch">
+                                {{ filter_form.is_invoiced }}
+                                <label class="form-check-label" for="filter-is-invoiced">{{ filter_form.is_invoiced.label }}</label>
+                            </div>
+                        </div>
+                        <div class="bp-filter__actions">
+                            <button type="submit" class="bp-btn bp-btn--primary">Filtriraj</button>
+                            {% if request.GET %}<a href="{{ request.path }}" class="bp-btn bp-btn--ghost">Poništi</a>{% endif %}
+                        </div>
+                    </form>
+                    {% include "partials/rides-tables.html" %}
                 </div>
-                <!-- <ul class="bp-tabs nav nav-tabs nav-tabs-custom" role="tablist">
-                    <li class="nav-item">
-                        <a class="bp-tab nav-link active All" data-filter="all" id="Sve" href="javascript:void(0);" role="tab" aria-selected="true"><span data-key="t-all">Sve</span> <span class="bp-tab__n">{{ count_all }}</span></a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="bp-tab nav-link" data-filter="2" id="Transferi" href="javascript:void(0);" role="tab" aria-selected="false"><span data-key="t-transfers">Transferi</span> <span class="bp-tab__n">{{ transfers_count }}</span></a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="bp-tab nav-link" data-filter="3" id="Izleti" href="javascript:void(0);" role="tab" aria-selected="false"><span data-key="t-excursions">Izleti</span> <span class="bp-tab__n">{{ excursions_count }}</span></a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="bp-tab nav-link" data-filter="1" id="Linije" href="javascript:void(0);" role="tab" aria-selected="false"><span data-key="t-lines">Linije</span> <span class="bp-tab__n">{{ lines_count }}</span></a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="bp-tab nav-link" data-filter="4" id="Kruzne ture" href="javascript:void(0);" role="tab" aria-selected="false"><span data-key="t-round-tours">Kružne ture</span> <span class="bp-tab__n">{{ round_tours_count }}</span></a>
-                    </li>
-                </ul> -->
-                {% include "partials/rides-tables.html" %}
             </div>
             {% include "partials/delete-ride-modal.html" %}
         </div>

@@ -99,7 +99,6 @@ class RideForm(forms.ModelForm):
                     "class": "form-control",
                     "id": "end_date",
                     "placeholder": "DD/MM/YYYY",
-                    "required": "true",
                     "autocomplete": "off",
                 },
             ),
@@ -114,6 +113,13 @@ class RideForm(forms.ModelForm):
                 attrs={
                     "class": "form-check-input",
                     "id": "is_paid",
+                    "role": "switch",
+                }
+            ),
+            "water_required": forms.CheckboxInput(
+                attrs={
+                    "class": "form-check-input",
+                    "id": "water_required",
                     "role": "switch",
                 }
             ),

@@ -138,6 +138,11 @@ table {
   }
 }
 
+.main-page-wrapper > * {
+    min-width: 0;
+    width: 100%;
+}
+
 /* ============================================================ (A) CARD */
 .card2 {
   background: var(--bp-surface);

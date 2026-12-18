@@ -3,7 +3,7 @@ from typing import Any
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import models
-from django.forms import BaseModelForm, ModelForm
+from django.forms import BaseModelForm, Form, ModelForm
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
@@ -13,6 +13,7 @@ from django.views import generic
 
 from auth.decorators import admin_permission_required
 from company.mixins import CompanyRequestMixin, SetCompanyInKwargsMixin
+from ride.filters import RideFilterForm
 
 from .forms import RideConfirmForm, RideForm
 from .mixins import RideQueryFilterMixin, RidesCountMixin
@@ -34,9 +35,41 @@ class RideListView(
     context_object_name = "rides"
 
     def get_queryset(self) -> models.query.QuerySet[Any]:
-        return Ride.rides.from_today_and_on().filter(
+        qs = Ride.rides.from_today_and_on().filter(
             company=self.company,
         )
+        months = qs.dates("start_date", "month", order="ASC")
+
+        self.filter_form: Form = RideFilterForm(
+            self.request.GET or None,
+            company=self.company,
+            months=months,
+        )
+
+        if self.filter_form.is_valid():
+            qs = self.filter_queryset(qs)
+
+        return qs
+
+    def filter_queryset(self, qs: models.QuerySet):
+        data = self.filter_form.cleaned_data
+        if q := data.get("q", ""):
+            qs = qs.filter(title__icontains=q.lower())
+
+        if agency := data.get("agency"):
+            qs = qs.filter(agency=agency)
+
+        if month := data.get("month"):
+            year, month = map(int, month.split("-"))
+            qs = qs.filter(start_date__year=year, start_date__month=month)
+
+        if data.get("is_paid"):
+            qs = qs.filter(is_paid=True)
+
+        if data.get("is_invoiced"):
+            qs = qs.filter(is_invoiced=True)
+
+        return qs
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
@@ -46,6 +79,7 @@ class RideListView(
         context["excursions_count"] = self.excursions_count(self.company)
         context["lines_count"] = self.lines_count(self.company)
         context["round_tours_count"] = self.round_tours_count(self.company)
+        context["filter_form"] = self.filter_form
 
         return context
 
@@ -69,7 +103,7 @@ class RideCreateView(
         return redirect("ride:ride_list")
 
     def form_invalid(self, form: ModelForm) -> HttpResponse:
-        #logger.warning(form.errors.as_json())
+        # logger.warning(form.errors.as_json())
         return super().form_invalid(form)
 
 

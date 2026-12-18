@@ -139,8 +139,8 @@ table {
 }
 
 .main-page-wrapper > * {
-    min-width: 0;
-    width: 100%;
+  min-width: 0;
+  width: 100%;
 }
 
 /* ============================================================ (A) CARD */
@@ -365,4 +365,27 @@ table.t2 tbody tr:last-child td {
 /* MUI popover stacks above Bootstrap modals/dropdowns */
 .MuiPickersPopper-root {
   z-index: 1400;
+}
+
+.bp-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding-left: 0;
+}
+.bp-switch .form-check-input {
+  margin: 0;
+  float: none;
+  cursor: pointer;
+}
+.bp-switch .form-check-input:checked {
+  background-color: var(--bp-accent);
+  border-color: var(--bp-accent);
+}
+.bp-switch .form-check-label {
+  font-family: var(--bp-display) !important;
+  font-size: 14px;
+  color: var(--bp-ink-2) !important;
+  cursor: pointer;
 }

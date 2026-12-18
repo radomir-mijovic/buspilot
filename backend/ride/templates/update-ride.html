@@ -59,14 +59,26 @@
                                     {{ form.bus_type }}
                                 </div>
                                 <div class="col-md-3">
-                                    {{ form.is_invoiced }}
-                                    <label class="form-check-label"
-                                           for="autoSizingCheck"
-                                           data-key="t-is-invoiced">Fakturisano</label>
+                                    <div class="form-check form-switch bp-switch">
+                                        {{ form.is_invoiced }}
+                                        <label class="form-check-label"
+                                               for="autoSizingCheck"
+                                               data-key="t-is-invoiced">Fakturisano</label>
+                                    </div>
                                 </div>
                                 <div class="col-md-3">
-                                    {{ form.is_paid }}
-                                    <label class="form-check-label" for="autoSizingCheck" data-key="t-is-paid">Placeno</label>
+                                    <div class="form-check form-switch bp-switch">
+                                        {{ form.is_paid }}
+                                        <label class="form-check-label" for="autoSizingCheck" data-key="t-is-paid">Placeno</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-check form-switch bp-switch">
+                                        {{ form.water_required }}
+                                        <label class="form-check-label"
+                                               for="autoSizingCheck"
+                                               data-key="t-water-required">Voda</label>
+                                    </div>
                                 </div>
                                 <div class="col-md-12">
                                     <label for="description" class="form-label" data-key="t-description">Opis</label>

@@ -1,6 +1,6 @@
 <div class="bp-grip">
     {% for ride in rides %}
-        <div class="tb-card">
+        <div class="tb-card" id="row-{{ ride.id }}" data-ride-type="{{ ride.ride_type }}">
             <div class="card__header">
                 <h5 class="no__margin">{{ ride.title }}</h5>
                 <p class="no__margin">
@@ -101,20 +101,36 @@
                         <strong>-</strong>
                     {% endif %}
                 </p>
+                <p class="no__margin">
+                    <svg viewBox="0 0 24 24"
+                         width="18"
+                         height="18"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <rect x="9.5" y="2.5" width="5" height="3" rx="1" />
+                        <path d="M10 5.5v1.8c0 .6-.3 1.1-.8 1.5-.9.7-1.7 1.6-1.7 3V19a2.5 2.5 0 0 0 2.5 2.5h4A2.5 2.5 0 0 0 16.5 19v-7.2c0-1.4-.8-2.3-1.7-3-.5-.4-.8-.9-.8-1.5V5.5" />
+                        <path d="M7.5 13.5h9M7.5 17h9" />
+                    </svg>
+                    <strong>{{ ride.water_required|yesno:"Da,Ne" }}</strong>
+                </p>
             </div>
             <div class="ride-info-container">
                 <p class="no__margin">
                     Fakturisano <strong>{{ ride.is_invoiced|yesno:"Da,Ne" }}</strong>
                 </p>
                 <p class="no__margin">
-                    Placeno <strong>{{ ride.is_paid|yesno:"Da,Ne" }}</strong>
+                    Plaćeno<strong>{{ ride.is_paid|yesno:"Da,Ne" }}</strong>
                 </p>
                 <p class="no__margin">
-                    Vrsta placanja
+                    Vrsta plaćanja
                     {% if ride.payment_type == 100 %}
-                        <strong>Kes</strong>
+                        <strong>Keš</strong>
                     {% else %}
-                        <strong>Preko racuna</strong>
+                        <strong>Preko računa</strong>
                     {% endif %}
                 </p>
                 <p class="no__margin">

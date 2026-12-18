@@ -85,7 +85,7 @@ class Ride(
     )
     note = models.TextField(blank=True)
     payment_type = models.PositiveSmallIntegerField(
-        choices=PaymentType, blank=True, default=100
+        choices=PaymentType, blank=True, default=200
     )
     passengers_num = models.CharField(max_length=100, blank=True)
     price = models.DecimalField(
@@ -100,6 +100,7 @@ class Ride(
     )
     ride_km = models.CharField(max_length=100, blank=True)
     title = models.CharField(max_length=255)
+    water_required = models.BooleanField(default=False)
 
     objects = models.Manager()
 
