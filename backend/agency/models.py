@@ -50,6 +50,7 @@ class Agency(
         on_delete=models.CASCADE,
         related_name="agencies",
     )
+    address = models.CharField(max_length=250, blank=True)
     ceo = models.CharField(max_length=100, blank=True)
     city = models.CharField(max_length=50, blank=True)
     contact_person = models.CharField(max_length=100, blank=True)
@@ -58,6 +59,11 @@ class Agency(
     phone_number = models.CharField(max_length=100, blank=True)
     mobile_phone_number = models.CharField(max_length=100, blank=True)
     name = models.CharField(max_length=100)
+    tax_id = models.CharField(
+        max_length=100,
+        blank=True,
+        help_text="Tax Identification Number (PIB)",
+    )
     website = models.URLField(blank=True, null=True)
 
     def __str__(self) -> str:

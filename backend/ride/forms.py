@@ -26,6 +26,13 @@ class RideForm(forms.ModelForm):
                     "placeholder": "Unesite naziv vožnje",
                 }
             ),
+            "agency_char": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                    "id": "agency_char",
+                    "placeholder": "Unesite naziv agencije",
+                }
+            ),
             "start_location": forms.TextInput(
                 attrs={
                     "class": "form-control",
@@ -62,7 +69,6 @@ class RideForm(forms.ModelForm):
                     "id": "FormInputState",
                     "data-choices": "",
                     "data-choices-sorting": "true",
-                    "required": "true",
                 }
             ),
             "start_time": forms.TimeInput(
@@ -181,7 +187,6 @@ class RideForm(forms.ModelForm):
             "agency": forms.Select(
                 attrs={
                     "class": "form-select",
-                    "required": "true",
                 },
             ),
         }

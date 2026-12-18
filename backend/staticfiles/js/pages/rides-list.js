@@ -22,11 +22,9 @@ document
 document
   .getElementById("deleteRideModal")
   .addEventListener("show.bs.modal", function (event) {
-    var deleteUrl = event.relatedTarget.getAttribute("data-delete-url");
-    var rideId = event.relatedTarget
-      .closest("tr")
-      .getAttribute("id")
-      .replace("row-", "");
+    var button = event.relatedTarget;
+    var deleteUrl = button.getAttribute("data-delete-url");
+    var rideId = button.getAttribute("data-id");
     var confirmBtn = document.getElementById("deleteRideConfirm");
     confirmBtn.setAttribute("hx-post", deleteUrl);
     confirmBtn.setAttribute("hx-target", "#row-" + rideId);

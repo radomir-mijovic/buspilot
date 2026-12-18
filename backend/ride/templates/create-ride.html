@@ -26,12 +26,12 @@
                                     {{ form.title }}
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="ForminputState" class="form-label" data-key="t-ride-type-label">Tip vožnje</label>
-                                    {{ form.ride_type }}
-                                </div>
-                                <div class="col-md-6">
                                     <label for="agency" class="form-label" data-key="t-select-agency">Izaberite Agenciju</label>
                                     {{ form.agency }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="agency_char" class="form-label" data-key="t-select-agency-char">Unesite Agenciju</label>
+                                    {{ form.agency_char }}
                                 </div>
                                 <div class="col-md-6">
                                     <label for="ForminputState" class="form-label" data-key="t-ride-expenses">Troskovi</label>
@@ -110,6 +110,10 @@
                                 <div class="col-md-6">
                                     <label for="end_location" class="form-label" data-key="t-end-location">Završna lokacija</label>
                                     {{ form.end_location }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="ForminputState" class="form-label" data-key="t-ride-type-label">Tip vožnje</label>
+                                    {{ form.ride_type }}
                                 </div>
                                 <div class="col-md-6">
                                     <label for="vehicles" class="form-label" data-key="t-select-vehicles">Izaberite autobuse</label>

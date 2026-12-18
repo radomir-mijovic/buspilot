@@ -1,3 +1,5 @@
+UKNOWN = 0
+
 # Ride Type Choices
 LINE = 1
 TRANSFER = 2

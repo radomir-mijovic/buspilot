@@ -11,6 +11,7 @@ class RideTypeChoices(models.IntegerChoices):
     TRANSFER = constants.TRANSFER, _("Transfer")
     EXCURSION = constants.EXCURSION, _("Excursion")
     ROUND_TOUR = constants.ROUND_TOUR, _("Round Tour")
+    NOT_SET = constants.UKNOWN, _("Not set")
 
 
 class PaymentType(models.IntegerChoices):
@@ -64,6 +65,7 @@ class Ride(
         on_delete=models.SET_NULL,
         related_name="rides",
     )
+    agency_char = models.CharField(max_length=200, blank=True)
     bus_type = models.CharField(max_length=100, blank=True)
     confirmed_by = models.ManyToManyField(
         "driver.Driver",
@@ -91,6 +93,7 @@ class Ride(
     price = models.CharField(max_length=100, blank=True)
     ride_type = models.PositiveSmallIntegerField(
         choices=RideTypeChoices,
+        default=RideTypeChoices.NOT_SET,
         blank=True,
     )
     ride_km = models.CharField(max_length=100, blank=True)

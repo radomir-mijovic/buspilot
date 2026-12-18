@@ -1,6 +1,8 @@
 <div class="bp-grip">
     {% for ride in rides %}
-        <div class="tb-card" id="row-{{ ride.id }}" data-ride-type="{{ ride.ride_type }}">
+        <div class="tb-card"
+             id="row-{{ ride.id }}"
+             data-ride-type="{{ ride.ride_type }}">
             <div class="card__header">
                 <h5 class="no__margin">{{ ride.title }}</h5>
                 <p class="no__margin">
@@ -17,7 +19,13 @@
                     </svg>
                     {{ ride.start_date }} - {{ ride.end_date }}
                 </p>
-                <h6>{{ ride.agency }}</h6>
+                {% if ride.agency %}
+                    <h6>{{ ride.agency }}</h6>
+                {% elif ride.agency_char %}
+                    <h6>{{ ride.agency_char }}</h6>
+                {% else %}
+                    <h6>-</h6>
+                {% endif %}
             </div>
             <div class="info-container">
                 <div class="info-text">{{ ride.description }}</div>

@@ -17,6 +17,16 @@ class AgencyCreateForm(forms.ModelForm):
                     "class": "form-control",
                 },
             ),
+            "address": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                },
+            ),
+            "tax_id": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                },
+            ),
             "city": forms.TextInput(
                 attrs={
                     "class": "form-control",
