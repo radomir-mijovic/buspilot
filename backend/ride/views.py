@@ -63,8 +63,11 @@ class RideListView(
             year, month = map(int, month.split("-"))
             qs = qs.filter(start_date__year=year, start_date__month=month)
 
-        if data.get("is_paid"):
+        if data.get("is_paid") and not data.get("not_paid"):
             qs = qs.filter(is_paid=True)
+
+        if data.get("not_paid") and not data.get("is_paid"):
+            qs = qs.filter(is_paid=False)
 
         if data.get("is_invoiced"):
             qs = qs.filter(is_invoiced=True)

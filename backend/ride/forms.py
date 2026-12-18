@@ -130,7 +130,7 @@ class RideForm(forms.ModelForm):
                     "placeholder": "Npr: Podgorica",
                 }
             ),
-            "price": forms.NumberInput(
+            "price": forms.TextInput(
                 attrs={
                     "class": "form-control",
                     "id": "price",

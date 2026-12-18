@@ -55,6 +55,17 @@ class RideFilterForm(forms.Form):
             }
         ),
     )
+    not_paid = forms.BooleanField(
+        required=False,
+        label="Neplaćeno",
+        widget=forms.CheckboxInput(
+            attrs={
+                "class": "form-check-input",
+                "id": "filter-not-paid",
+                "role": "switch",
+            }
+        ),
+    )
     is_invoiced = forms.BooleanField(
         required=False,
         label="Fakturisano",

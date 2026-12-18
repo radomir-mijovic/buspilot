@@ -45,6 +45,10 @@
                                 <label class="form-check-label" for="filter-is-paid">{{ filter_form.is_paid.label }}</label>
                             </div>
                             <div class="form-check form-switch bp-filter__switch">
+                                {{ filter_form.not_paid }}
+                                <label class="form-check-label" for="filter-not-paid">{{ filter_form.not_paid.label }}</label>
+                            </div>
+                            <div class="form-check form-switch bp-filter__switch">
                                 {{ filter_form.is_invoiced }}
                                 <label class="form-check-label" for="filter-is-invoiced">{{ filter_form.is_invoiced.label }}</label>
                             </div>

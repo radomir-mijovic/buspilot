@@ -88,12 +88,7 @@ class Ride(
         choices=PaymentType, blank=True, default=200
     )
     passengers_num = models.CharField(max_length=100, blank=True)
-    price = models.DecimalField(
-        blank=True,
-        decimal_places=2,
-        max_digits=8,
-        default=0,
-    )
+    price = models.CharField(max_length=100, blank=True)
     ride_type = models.PositiveSmallIntegerField(
         choices=RideTypeChoices,
         blank=True,
