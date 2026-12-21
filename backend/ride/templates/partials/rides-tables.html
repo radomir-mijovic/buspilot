@@ -128,21 +128,22 @@
             </div>
             <div class="ride-info-container">
                 <p class="no__margin">
-                    Fakturisano <strong>{{ ride.is_invoiced|yesno:"Da,Ne" }}</strong>
+                    <strong class="paid {% if not ride.is_paid %}not-paid{% endif %}">{{ ride.is_paid|yesno:"Plaćeno,Neplaćeno" }}</strong>
                 </p>
+                {% if ride.is_invoiced %}
+                    <p class="no__margin">
+                        <strong class="invoiced">{{ ride.is_invoiced|yesno:"Fakturisano," }}</strong>
+                    </p>
+                {% endif %}
                 <p class="no__margin">
-                    Plaćeno<strong>{{ ride.is_paid|yesno:"Da,Ne" }}</strong>
-                </p>
-                <p class="no__margin">
-                    Vrsta plaćanja
                     {% if ride.payment_type == 100 %}
-                        <strong>Keš</strong>
+                        <strong class="cash">Keš</strong>
                     {% else %}
-                        <strong>Preko računa</strong>
+                        <strong class="invoice">Preko računa</strong>
                     {% endif %}
                 </p>
                 <p class="no__margin">
-                    Troskovi <strong>{{ ride.expenses }}</strong>
+                    Troškovi <strong>{{ ride.expenses }}</strong>
                 </p>
             </div>
         </div>

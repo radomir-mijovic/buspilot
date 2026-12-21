@@ -43,7 +43,7 @@
 }
 
 .card-layout {
-    overflow-y: auto;
+  overflow-y: auto;
 }
 .bp-card {
   background: var(--bp-surface);
@@ -267,7 +267,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 20px;
-
 }
 
 .bp-filter__search {
@@ -297,7 +296,9 @@
   background: var(--bp-surface);
   border: 1px solid var(--bp-line);
   border-radius: var(--bp-r);
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 
 .bp-input::placeholder {
@@ -350,6 +351,43 @@
 }
 
 .bp-select {
-    width: fit-content;
-    padding: 10px;
+  width: fit-content;
+  padding: 10px;
+}
+
+.paid {
+  color: var(--bp-ok);
+  background: var(--bp-ok-bg);
+  padding: 2px 10px;
+  border-radius: 15px;
+  font-weight: 400;
+}
+
+.not-paid {
+  background: oklch(0.96 0.035 25);
+  color: oklch(0.5 0.17 25);
+}
+
+.invoiced {
+  background: oklch(0.95 0.035 230);
+  color: oklch(0.45 0.11 230);
+  padding: 2px 10px;
+  border-radius: 15px;
+  font-weight: 400;
+}
+
+.cash {
+  padding: 2px 10px;
+  border-radius: 15px;
+  font-weight: 400;
+  background: oklch(0.955 0.028 256);
+  color: oklch(0.43 0.16 256);
+}
+
+.invoice {
+  background: oklch(0.95 0.04 300);
+  color: oklch(0.48 0.16 300);
+  padding: 2px 10px;
+  border-radius: 15px;
+  font-weight: 400;
 }
