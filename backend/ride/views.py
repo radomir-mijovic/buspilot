@@ -37,7 +37,7 @@ class RideListView(
     def get_queryset(self) -> models.query.QuerySet[Any]:
         qs = Ride.rides.from_today_and_on().filter(
             company=self.company,
-        )
+        ).select_related("agency")
         months = qs.dates("start_date", "month", order="ASC")
 
         self.filter_form: Form = RideFilterForm(
