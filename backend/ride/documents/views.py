@@ -41,7 +41,7 @@ class RideDocumentUploadView(
     def form_invalid(self, form: BaseModelForm) -> HttpResponse:
         for error in form.errors.values():
             messages.error(self.request, error.as_text())
-        return redirect("ride:ride_details", pk=self.ride_pk)
+        return redirect("ride:ride_list")
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
