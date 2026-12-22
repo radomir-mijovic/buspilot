@@ -1,3 +1,4 @@
+import os
 import random
 from datetime import timedelta
 
@@ -110,7 +111,7 @@ class DocumentAbstract(
     )
     title = models.CharField(max_length=255, blank=True)
     document_type = models.CharField(max_length=255, blank=True)
-    expiring_at = models.DateField(blank=True, null=True)
+    expiring_at = models.DateField(blank=True)
 
     expiring = DocumentManager()
     objects = models.Manager()
@@ -126,6 +127,10 @@ class DocumentAbstract(
 
     def file_size_mb(self) -> float:
         return self.file_size_kb() / 1024
+
+    @property
+    def filename(self) -> str:
+        return os.path.basename(self.file.name) if self.file else ""
 
     @property
     def has_expired(self) -> bool:

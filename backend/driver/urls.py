@@ -1,6 +1,10 @@
 from django.urls import path
 
-from driver.documents.views import DriverDocumentDeleteView, DriverDocumentUpdateView, DriverDocumentUploadView
+from driver.documents.views import (
+    DriverDocumentDeleteView,
+    DriverDocumentUpdateView,
+    DriverDocumentUploadView,
+)
 
 from .views import (
     DriverCreateView,

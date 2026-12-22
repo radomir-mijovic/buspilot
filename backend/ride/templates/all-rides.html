@@ -8,6 +8,13 @@
 {% endblock extra_css %}
 {% block content %}
     <div class="main-page-wrapper">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
         <div class="container-fluid">
             <p class="bp-ptitle" data-key="t-rides-list">Pregled vožnji</p>
             <div class="card-layout">

@@ -62,6 +62,65 @@
                     </button>
                 </div>
             </div>
+            <div class="documents-card">
+                <div class="documents-card-header">
+                    <div class="documents-card-title">
+                        <svg viewBox="0 0 24 24"
+                             width="15"
+                             height="15"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             aria-hidden="true">
+                            <path d="M6 3h8l4 4v14H6V3z" stroke-linejoin="round" />
+                            <path d="M14 3v4h4M9 12h6M9 16h4" stroke-linecap="round" />
+                        </svg>
+                        Dokumenti
+                    </div>
+                    <div class="documents-card-add-document">
+                        <button type="button"
+                                data-bs-toggle="modal"
+                                class="rc-docs__add"
+                                data-bs-target="#addRideDocumentModal-{{ ride.pk }}">
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 aria-hidden="true">
+                                <path d="M12 20V9M7 14l5-5 5 5M5 4h14" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            Dodaj dokument
+                        </button>
+                    </div>
+                </div>
+                <div class="documents-layout">
+                    {% if ride.documents.all %}
+                        {% for document in ride.documents.all %}
+                            <div class="document">
+                                <a target="_blank" href="{{ document.file.url }}" class="document-info">
+                                    <h6 class="h6">{{ document.title }}</h6>
+                                    <p class="p">{{ document.file.size|filesizeformat }}</p>
+                                    <p class="p">{{ document.filename }}</p>
+                                </a>
+                                <a href="{% url 'ride:document_delete' pk=document.pk %}"
+                                   class="document-delete">
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         width="18"
+                                         height="18"
+                                         stroke="currentColor"
+                                         style="color:#c7342b"
+                                         stroke-width="1.7">
+                                        <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13" />
+                                    </svg>
+                                </a>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p>Nema priloženih dokumenata.</p>
+                    {% endif %}
+                </div>
+            </div>
             <div class="ride-info-container">
                 <p class="no__margin">
                     <svg viewBox="0 0 24 24"
@@ -132,7 +191,7 @@
                 </p>
                 {% if ride.is_invoiced %}
                     <p class="no__margin">
-                        <strong class="invoiced">{{ ride.is_invoiced|yesno:"Fakturisano," }}</strong>
+                        <strong class="invoiced">Fakturisano</strong>
                     </p>
                 {% endif %}
                 <p class="no__margin">
@@ -147,5 +206,6 @@
                 </p>
             </div>
         </div>
+        {% include "partials/add-ride-document-modal.html" with ride_pk=ride.pk %}
     {% endfor %}
 </div>

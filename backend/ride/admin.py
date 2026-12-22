@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Ride
+from .models import Ride, RideDocument
 
 
 @admin.register(Ride)
@@ -35,3 +35,8 @@ class RideAdmin(admin.ModelAdmin):
         "end_location",
         "confirmed_by",
     ]
+
+
+@admin.register(RideDocument)
+class RideDocumentAdmin(admin.ModelAdmin):
+    list_display = ("id", "ride", "title")

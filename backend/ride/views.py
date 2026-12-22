@@ -13,6 +13,7 @@ from django.views import generic
 
 from auth.decorators import admin_permission_required
 from company.mixins import CompanyRequestMixin, SetCompanyInKwargsMixin
+from ride.documents.forms import RideDocumentUploadForm
 from ride.filters import RideFilterForm
 
 from .forms import RideConfirmForm, RideForm
@@ -37,7 +38,7 @@ class RideListView(
     def get_queryset(self) -> models.query.QuerySet[Any]:
         qs = Ride.rides.from_today_and_on().filter(
             company=self.company,
-        ).select_related("agency")
+        ).select_related("agency").prefetch_related("documents")
         months = qs.dates("start_date", "month", order="ASC")
 
         self.filter_form: Form = RideFilterForm(
@@ -83,6 +84,7 @@ class RideListView(
         context["lines_count"] = self.lines_count(self.company)
         context["round_tours_count"] = self.round_tours_count(self.company)
         context["filter_form"] = self.filter_form
+        context["document_form"] = RideDocumentUploadForm()
 
         return context
 

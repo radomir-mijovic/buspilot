@@ -1,7 +1,14 @@
+from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-from common.models import DateSlot, LocationSlot, TimeSlot
+from common.models import (
+    VALID_FILE_EXTENSIONS,
+    DateSlot,
+    DocumentAbstract,
+    LocationSlot,
+    TimeSlot,
+)
 
 from . import constants, managers
 
@@ -107,3 +114,20 @@ class Ride(
 
     class Meta:
         verbose_name_plural = "Ride"
+
+
+class RideDocument(DocumentAbstract):
+    file = models.FileField(
+        upload_to="rides/documents",
+        validators=[
+            FileExtensionValidator(
+                allowed_extensions=VALID_FILE_EXTENSIONS,
+            )
+        ],
+    )
+    ride = models.ForeignKey(
+        Ride,
+        on_delete=models.CASCADE,
+        blank=True,
+        related_name="documents",
+    )

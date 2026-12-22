@@ -1,5 +1,10 @@
 from django.urls import path
 
+from ride.documents.views import (
+    RideDocumentDeleteView,
+    RideDocumentUploadView,
+)
+
 from .views import (
     RideConfirmView,
     RideCreateView,
@@ -36,5 +41,15 @@ urlpatterns = [
         "rides-confirm/<int:pk>/",
         RideConfirmView.as_view(),
         name="ride_confirm",
+    ),
+    path(
+        "ride-documents/<int:ride_pk>/",
+        RideDocumentUploadView.as_view(),
+        name="document_upload",
+    ),
+    path(
+        "ride-document-delete/<int:pk>/",
+        RideDocumentDeleteView.as_view(),
+        name="document_delete",
     ),
 ]
