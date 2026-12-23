@@ -55,7 +55,7 @@ class RideListView(
     def filter_queryset(self, qs: models.QuerySet):
         data = self.filter_form.cleaned_data
         if q := data.get("q", ""):
-            qs = qs.filter(title__icontains=q.lower())
+            qs = qs.filter(description__icontains=q)
 
         if agency := data.get("agency"):
             qs = qs.filter(agency=agency)

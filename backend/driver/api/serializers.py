@@ -56,6 +56,7 @@ class DriverRidesSerializer(serializers.ModelSerializer):
         fields = [
             "id",
             "agency",
+            "dispatch_sheet",
             "is_confirmed",
             "start_date",
             "start_time",

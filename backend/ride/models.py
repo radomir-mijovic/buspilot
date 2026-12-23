@@ -105,7 +105,7 @@ class Ride(
         blank=True,
     )
     ride_km = models.CharField(max_length=100, blank=True)
-    title = models.CharField(max_length=255)
+    title = models.CharField(max_length=255, blank=True)
     water_required = models.BooleanField(default=False)
 
     objects = models.Manager()
