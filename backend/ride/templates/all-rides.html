@@ -78,4 +78,37 @@
 {% block extra_js %}
     <script src="{% static 'js/pages/rides-list.js' %}"></script>
     <script src="{% static 'libs/sweetalert2/dist/sweetalert2.min.js' %}"></script>
+    <script>
+        document.addEventListener("click", function (event) {
+            const btn = event.target.closest(".dispatch__button");
+            if (!btn) return;
+
+            const sheet = btn.nextElementSibling;
+            sheet.classList.toggle("dispatch-sheet__active");
+        });
+    </script>
+    <script>
+    document.addEventListener("click", function (event) {
+        const btn = event.target.closest(".dispatch__print");
+        if (!btn) return;
+
+        const text = btn.parentElement.querySelector(".dispatch-sheet p").textContent;
+
+        const w = window.open("", "_blank", "width=800,height=600");
+        w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title></title>
+            <style>body{font-family:Arial,sans-serif;margin:2cm}
+.sheet{white-space:pre-wrap;font-size:24px;line-height:1.5}</style>
+            </head><body><h1></h1><div class="sheet"></div></body></html>`);
+        w.document.close();
+
+        // textContent, not innerHTML, so the text from the database can't inject HTML
+        w.document.title = "Putni nalog – " + btn.dataset.title;
+        w.document.querySelector("h1").textContent = "Putni nalog – " + btn.dataset.title;
+        w.document.querySelector(".sheet").textContent = text;
+
+        w.onafterprint = () => w.close();
+        w.focus();
+        w.print();
+    });
+    </script>
 {% endblock extra_js %}

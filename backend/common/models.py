@@ -111,7 +111,7 @@ class DocumentAbstract(
     )
     title = models.CharField(max_length=255, blank=True)
     document_type = models.CharField(max_length=255, blank=True)
-    expiring_at = models.DateField(blank=True)
+    expiring_at = models.DateField(blank=True, null=True)
 
     expiring = DocumentManager()
     objects = models.Manager()

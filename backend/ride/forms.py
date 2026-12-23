@@ -189,6 +189,15 @@ class RideForm(forms.ModelForm):
                     "class": "form-select",
                 },
             ),
+
+            "dispatch_sheet": forms.Textarea(
+                attrs={
+                    "class": "form-control",
+                    "id": "description",
+                    "rows": 15,
+                    "placeholder": "Unesite opis vožnje...",
+                }
+            ),
         }
 
 

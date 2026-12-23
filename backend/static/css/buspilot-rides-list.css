@@ -471,4 +471,33 @@
 }
 .rc-docs__add:hover {
   background: #e4f1ff;
-} /* --bp-accent-bg */
+}
+
+.dispatch-sheet {
+    display: none;
+}
+
+.dispatch-sheet p {
+    white-space: pre-wrap;
+    margin: 0;
+    margin-top: 5px;
+}
+
+.dispatch-sheet__active {
+    display: flex;
+    flex-direction: column;
+}
+
+.dispatch__button {
+    border: 1px solid var(--bp-accent);
+    background: #FFFFFF;
+    font-size: 16px;
+    border-radius: 5px;
+    color: var(--bp-accent);
+    margin: 10px 0;
+}
+
+.print-btn {
+    width: fit-content;
+    margin: 10px 0;
+}
