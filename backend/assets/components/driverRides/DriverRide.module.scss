@@ -66,6 +66,13 @@
       text-transform: uppercase;
     }
   }
+
+  &>p {
+    font-family: var(--font-display);
+    font-size: .9rem;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
 }
 
 .upperTextWrapper {

@@ -43,6 +43,7 @@ class DriverRidesSerializer(serializers.ModelSerializer):
     start_time = serializers.TimeField(format="%H:%M")
     is_confirmed = serializers.SerializerMethodField()
     guides = GuideSerializer(read_only=True, many=True)
+    driver_dispatchs = serializers.SerializerMethodField()
 
     def get_is_confirmed(self, obj):
         driver = self.context["request"].user
@@ -51,12 +52,19 @@ class DriverRidesSerializer(serializers.ModelSerializer):
     def get_ride_type(self, obj):
         return obj.get_ride_type_display()
 
+    def get_driver_dispatchs(self, obj):
+        driver = self.context["request"].user
+        dispatchs = obj.driver_dispatch.filter(driver=driver)
+        dispatch_body = [d.body for d in dispatchs]
+        return dispatch_body
+
     class Meta:
         model = Ride
         fields = [
             "id",
             "agency",
             "dispatch_sheet",
+            "driver_dispatchs",
             "is_confirmed",
             "start_date",
             "start_time",

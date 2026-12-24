@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Ride, RideDocument
+from .models import Ride, RideDocument, RideDriverDispatch
 
 
 @admin.register(Ride)
@@ -40,3 +40,8 @@ class RideAdmin(admin.ModelAdmin):
 @admin.register(RideDocument)
 class RideDocumentAdmin(admin.ModelAdmin):
     list_display = ("id", "ride", "title")
+
+
+@admin.register(RideDriverDispatch)
+class RideDriverDispatchAdmin(admin.ModelAdmin):
+    list_display = ("id", "ride", "driver")

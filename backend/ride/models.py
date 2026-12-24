@@ -1,3 +1,5 @@
+import re
+
 from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -11,6 +13,8 @@ from common.models import (
 )
 
 from . import constants, managers
+
+DRIVER_BLOCK_RE = re.compile(r"\[vozac:(\d+)\][^\n]*\n?(.*?)\[/vozac\]", re.S)
 
 
 class RideTypeChoices(models.IntegerChoices):
@@ -115,6 +119,41 @@ class Ride(
 
     class Meta:
         verbose_name_plural = "Ride"
+
+    def save(self, **kwargs) -> None:
+        ride = super().save(**kwargs)
+        self._process_dispatch_parts()
+        return ride
+
+    def _process_dispatch_parts(self) -> None:
+        text = self.dispatch_sheet.replace("\r\n", "\n")
+        self.driver_dispatch.all().delete()
+        for driver_id, body in DRIVER_BLOCK_RE.findall(text):
+            if driver_id in self._valid_drivers_ids():
+                self.driver_dispatch.create(
+                    body=body,
+                    ride=self,
+                    driver_id=driver_id,
+                )
+
+    def _valid_drivers_ids(self) -> models.QuerySet:
+        return self.drivers.values_list("pk", flat=True)
+
+
+class RideDriverDispatch(models.Model):
+    body = models.TextField()
+    ride = models.ForeignKey(
+        Ride,
+        on_delete=models.CASCADE,
+        related_name="driver_dispatch",
+    )
+    driver = models.ForeignKey(
+        "driver.Driver",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="ride_dispatch",
+    )
 
 
 class RideDocument(DocumentAbstract):

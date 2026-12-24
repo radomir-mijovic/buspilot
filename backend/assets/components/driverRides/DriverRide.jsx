@@ -57,6 +57,9 @@ const DriverRide = ({ ride }) => {
               .map((guide) => `${guide.first_name} ${guide.last_name}`)
               .join(", ")}
           </h5>
+          {ride?.driver_dispatchs.map((d, i) => {
+            return <p key={i}>{d}</p>;
+          })}
         </div>
       </div>
       <div className={styles.lowerTextWrapper}>
