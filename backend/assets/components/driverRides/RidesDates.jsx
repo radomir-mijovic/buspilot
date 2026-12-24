@@ -21,6 +21,9 @@ const RidesDates = () => {
       }
     };
     fetchDates();
+
+    const interval = setInterval(fetchDates, 10000)
+    return () => clearInterval(interval)
   }, []);
 
   const uniqueDates = [...new Set(rides.map((ride) => ride.start_date))];
