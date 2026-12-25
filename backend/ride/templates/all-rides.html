@@ -97,14 +97,33 @@
         const w = window.open("", "_blank", "width=800,height=600");
         w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title></title>
             <style>body{font-family:Arial,sans-serif;margin:2cm}
-.sheet{white-space:pre-wrap;font-size:24px;line-height:1.5}</style>
-            </head><body><h1></h1><div class="sheet"></div></body></html>`);
+.sheet{white-space:pre-wrap;font-size:14px;line-height:1.5}</style>
+            </head><body><h3></h3><table class="meta"><tbody></tbody></table><div class="sheet"></div></body></html>`);
         w.document.close();
 
         // textContent, not innerHTML, so the text from the database can't inject HTML
-        w.document.title = "Putni nalog – " + btn.dataset.title;
-        w.document.querySelector("h1").textContent = "Putni nalog – " + btn.dataset.title;
-        w.document.querySelector(".sheet").textContent = text;
+        w.document.querySelector("h3").textContent = "Putni nalog"
+
+        const d = w.document
+
+        const fields = [
+        ["Agencija", btn.dataset.agency],
+        ["Datum", btn.dataset.startDate],
+        ["Voda", btn.dataset.water],
+        ["Naplata", btn.dataset.needToPay],
+        ["Report", btn.dataset.driverReport],
+        ]
+
+        const tbody = d.querySelector(".meta tbody")
+        fields.forEach(function ([label, value]){
+            if (!value) return
+            const row = tbody.insertRow()
+            row.insertCell().textContent = label
+            row.insertCell().textContent = value
+        })
+
+        d.querySelector(".sheet").textContent = text
+
 
         w.onafterprint = () => w.close();
         w.focus();

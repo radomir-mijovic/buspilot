@@ -71,7 +71,14 @@
                         <p>{{ ride.dispatch_sheet }}</p>
                         <button type="button"
                                 class="dispatch__print bp-btn print-btn"
-                                data-title="{{ ride.title }}">Štampaj</button>
+                                data-title="{{ ride.title }}"
+                                data-start-date="{{ ride.start_date|date:'d.m.Y' }}"
+                                data-water="{% if ride.water_required %}Da{% endif %}"
+                                data-driver-report="{% if ride.driver_report %}Vozac da zapisuje troskove i kilometrazu{% endif %}"
+                                data-need-to-pay="{% if ride.payment_type == 100 %}Treba da se naplati{% endif %}"
+                                data-agency="{% if ride.agency %}{{ ride.agency }}{% elif ride.agency_char %}{{ ride.agency_char }}{% else %}{% endif %}">
+                            Štampaj
+                        </button>
                     </div>
                 </div>
             {% endif %}
@@ -186,7 +193,7 @@
                          width="20"
                          height="20"
                          fill="none"
-                         stroke="{% if ride.water_required %}#006742{%else%}#d73337{%endif%}"
+                         stroke="{% if ride.water_required %}#006742{% else %}#d73337{% endif %}"
                          stroke-width="1.8"
                          stroke-linecap="round"
                          stroke-linejoin="round"
@@ -196,19 +203,19 @@
                         <path d="M7.5 13.5h9M7.5 17h9" />
                     </svg>
                 </p>
-                    <svg viewBox="0 0 24 24"
-                         width="20"
-                         height="20"
-                         fill="none"
-                         stroke="{% if ride.alert_enabled%}#2970c9{%else%}#d73337{%endif%}"
-                         stroke-width="1.8"
-                         stroke-linecap="round"
-                         stroke-linejoin="round"
-                         aria-hidden="true">
-                        <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z" />
-                        <path d="M10 20.5a2 2 0 0 0 4 0" />
-                        <path d="M12 3v2" />
-                    </svg>
+                <svg viewBox="0 0 24 24"
+                     width="20"
+                     height="20"
+                     fill="none"
+                     stroke="{% if ride.alert_enabled %}#2970c9{% else %}#d73337{% endif %}"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z" />
+                    <path d="M10 20.5a2 2 0 0 0 4 0" />
+                    <path d="M12 3v2" />
+                </svg>
             </div>
             <div class="ride-info-container">
                 <p class="no__margin">

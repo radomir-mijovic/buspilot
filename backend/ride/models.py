@@ -91,6 +91,7 @@ class Ride(
     )
     description = models.TextField(blank=True)
     dispatch_sheet = models.TextField(blank=True)
+    driver_report = models.BooleanField(default=False)
     is_all_day = models.BooleanField(default=False)
     is_confirmed = models.BooleanField(default=False)
     is_invoiced = models.BooleanField(default=False)
