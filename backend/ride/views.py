@@ -3,6 +3,7 @@ from typing import Any
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import models
+from django.db.models import Q
 from django.forms import BaseModelForm, Form, ModelForm
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect
@@ -36,9 +37,14 @@ class RideListView(
     context_object_name = "rides"
 
     def get_queryset(self) -> models.query.QuerySet[Any]:
-        qs = Ride.rides.from_today_and_on().filter(
-            company=self.company,
-        ).select_related("agency").prefetch_related("documents")
+        qs = (
+            Ride.rides.from_today_and_on()
+            .filter(
+                company=self.company,
+            )
+            .select_related("agency")
+            .prefetch_related("documents")
+        )
         months = qs.dates("start_date", "month", order="ASC")
 
         self.filter_form: Form = RideFilterForm(
@@ -55,7 +61,7 @@ class RideListView(
     def filter_queryset(self, qs: models.QuerySet):
         data = self.filter_form.cleaned_data
         if q := data.get("q", ""):
-            qs = qs.filter(description__icontains=q)
+            qs = qs.filter(Q(description__icontains=q) | Q(agency_char__icontains=q))
 
         if agency := data.get("agency"):
             qs = qs.filter(agency=agency)
