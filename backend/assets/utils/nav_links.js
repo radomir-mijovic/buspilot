@@ -1,13 +1,15 @@
-import { CiCalendar, CiClock1, CiMenuKebab, CiMoneyCheck1 } from "react-icons/ci";
+import {
+  CiCalendar,
+  CiClock1,
+  CiMenuKebab,
+  CiMoneyCheck1,
+} from "react-icons/ci";
 import { IoAdd, IoBusOutline, IoDocumentsOutline } from "react-icons/io5";
 import { GiGroundbreaker } from "react-icons/gi";
 import { CgDanger } from "react-icons/cg";
 import { MdOutlineDangerous, MdPeopleOutline } from "react-icons/md";
 import { PiTrolleySuitcase } from "react-icons/pi";
 import { BsBuilding } from "react-icons/bs";
-
-
-
 
 const nav_links = [
   {
@@ -72,18 +74,33 @@ const nav_links = [
     has_sublinks: true,
     sublinkId: 6,
     sublinks: [
-      { id: 61, subtitle: "Svi dokumenti", href: "/company-documents", icon: IoDocumentsOutline },
-      { id: 62, subtitle: "U opasnosti", href: "/expiring-documents", icon: CgDanger },
-      { id: 63, subtitle: "Istekli dokumenti", href: "/expired-documents" , icon: MdOutlineDangerous},
+      {
+        id: 61,
+        subtitle: "Svi dokumenti",
+        href: "/company-documents",
+        icon: IoDocumentsOutline,
+      },
+      {
+        id: 62,
+        subtitle: "U opasnosti",
+        href: "/expiring-documents",
+        icon: CgDanger,
+      },
+      {
+        id: 63,
+        subtitle: "Istekli dokumenti",
+        href: "/expired-documents",
+        icon: MdOutlineDangerous,
+      },
     ],
   },
-  //{
-  //  id: 7,
-  //  title: "Financije",
-  //  icon: CiMoneyCheck1,
-  //  has_sublinks: false,
-  //  href: "/finance",
-  //},
+  {
+    id: 7,
+    title: "Platne liste",
+    icon: CiMoneyCheck1,
+    has_sublinks: false,
+    href: "/payment-list",
+  },
 ];
 
 export default nav_links;

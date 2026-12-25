@@ -43,6 +43,7 @@ LOCAL_APPS = [
     "finance.apps.FinanceConfig",
     "guide.apps.GuideConfig",
     "driver.apps.DriverConfig",
+    "payment_list.apps.PaymentListConfig",
     "ride.apps.RideConfig",
     "requestdemo.apps.RequestdemoConfig",
     "vehicle.apps.VehicleConfig",

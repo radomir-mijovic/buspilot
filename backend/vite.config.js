@@ -45,6 +45,10 @@ export default defineConfig(({ mode }) => {
             __dirname,
             "./assets/pages/driverDefectsPage.jsx",
           ),
+          paymentListPage: path.resolve(
+            __dirname,
+            "./assets/pages/paymentListPage.jsx",
+          ),
         },
         output: {
           entryFileNames: `js/[name]-bundle.js`,

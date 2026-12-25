@@ -1,0 +1,20 @@
+{% extends "partials/base.html" %}
+{% load django_vite %}
+{% block title %}
+    Platne liste
+{% endblock title %}
+{% block content %}
+    <div class="main-content">
+        <div class="page-content">
+            <div class="container-fluid">
+                <div id="paymentListPage"></div>
+            </div>
+        </div>
+        {% block footer %}
+            {% include "partials/footer.html" %}
+        {% endblock footer %}
+    </div>
+{% endblock content %}
+{% block extra_js %}
+    {% vite_asset 'assets/pages/paymentListPage.jsx' %}
+{% endblock extra_js %}
