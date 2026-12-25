@@ -66,7 +66,10 @@ class RideListView(
         if agency := data.get("agency"):
             qs = qs.filter(agency=agency)
 
-        if month := data.get("month"):
+        if day := data.get("day"):
+            qs = qs.filter(start_date=day)
+
+        elif month := data.get("month"):
             year, month = map(int, month.split("-"))
             qs = qs.filter(start_date__year=year, start_date__month=month)
 
