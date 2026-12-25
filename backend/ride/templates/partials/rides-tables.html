@@ -69,7 +69,9 @@
                     <button type="button" class="dispatch__button">Putni nalog</button>
                     <div class="dispatch-sheet">
                         <p>{{ ride.dispatch_sheet }}</p>
-                        <button type="button" class="dispatch__print bp-btn print-btn" data-title="{{ ride.title }}">Štampaj</button>
+                        <button type="button"
+                                class="dispatch__print bp-btn print-btn"
+                                data-title="{{ ride.title }}">Štampaj</button>
                     </div>
                 </div>
             {% endif %}
@@ -181,10 +183,10 @@
                 </p>
                 <p class="no__margin">
                     <svg viewBox="0 0 24 24"
-                         width="18"
-                         height="18"
+                         width="20"
+                         height="20"
                          fill="none"
-                         stroke="currentColor"
+                         stroke="{% if ride.water_required %}#006742{%else%}#d73337{%endif%}"
                          stroke-width="1.8"
                          stroke-linecap="round"
                          stroke-linejoin="round"
@@ -193,8 +195,20 @@
                         <path d="M10 5.5v1.8c0 .6-.3 1.1-.8 1.5-.9.7-1.7 1.6-1.7 3V19a2.5 2.5 0 0 0 2.5 2.5h4A2.5 2.5 0 0 0 16.5 19v-7.2c0-1.4-.8-2.3-1.7-3-.5-.4-.8-.9-.8-1.5V5.5" />
                         <path d="M7.5 13.5h9M7.5 17h9" />
                     </svg>
-                    <strong>{{ ride.water_required|yesno:"Da,Ne" }}</strong>
                 </p>
+                    <svg viewBox="0 0 24 24"
+                         width="20"
+                         height="20"
+                         fill="none"
+                         stroke="{% if ride.alert_enabled%}#2970c9{%else%}#d73337{%endif%}"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z" />
+                        <path d="M10 20.5a2 2 0 0 0 4 0" />
+                        <path d="M12 3v2" />
+                    </svg>
             </div>
             <div class="ride-info-container">
                 <p class="no__margin">
