@@ -69,6 +69,7 @@ class Ride(
     RideManyToManyManager,
     RideQueryManager,
 ):
+    alert_enabled = models.BooleanField(default=False)
     agency = models.ForeignKey(
         "agency.Agency",
         blank=True,

@@ -12,7 +12,6 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
       - DJANGO_SETTINGS_MODULE=backend.settings.dev
-      - DATABASE_URL=postgresql://radomir:biljana4@192.168.1.10:5432/buspilot
     networks:
       - app-network
 
@@ -26,6 +25,21 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
       - DJANGO_SETTINGS_MODULE=backend.settings.test
+    networks:
+      - app-network
+
+  cron:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: buspilot-cron
+    command: /usr/local/bin//supercronic /code/crontab.dev
+    volumes:
+      - ./backend:/code
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DJANGO_SETTINGS_MODULE=backend.settings.dev
+      - TZ=Europe/Podgorica
     networks:
       - app-network
 

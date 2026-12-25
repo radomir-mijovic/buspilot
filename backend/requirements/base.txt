@@ -21,3 +21,6 @@ certifi==2026.4.22
 sentry-sdk==2.59.0
 urllib3==2.7.0
 django-vite==3.1.0
+charset-normalizer==3.5.3
+idna==3.22
+requests==2.34.2

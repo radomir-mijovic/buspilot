@@ -80,6 +80,25 @@ services:
       - app-network
     restart: unless-stopped
 
+  cron:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.prod
+    container_name: buspilot-cron
+    command: /usr/local/bin/supercronic /code/crontab
+    env_file:
+      - ./backend/.env
+    environment:
+      - DATABASE_HOST=postgres
+      - DJANGO_SETTINGS_MODULE=${DJANGO_SETTINGS_MODULE}
+      - TZ=Europe/Podgorica
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: unless-stopped
+
 networks:
   app-network:
     driver: bridge

@@ -1,0 +1,2 @@
+CRON_TZ=Europe/Podgorica
+0 8,13 * * * python /code/manage.py check_rides

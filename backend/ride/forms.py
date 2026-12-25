@@ -122,6 +122,13 @@ class RideForm(forms.ModelForm):
                     "role": "switch",
                 }
             ),
+            "alert_enabled": forms.CheckboxInput(
+                attrs={
+                    "class": "form-check-input",
+                    "id": "alert_enabled",
+                    "role": "switch",
+                }
+            ),
             "water_required": forms.CheckboxInput(
                 attrs={
                     "class": "form-check-input",
