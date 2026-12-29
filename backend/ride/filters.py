@@ -37,6 +37,18 @@ class RideFilterForm(forms.Form):
             attrs={"class": "bp-input bp-select", "id": "filter-agency"}
         ),
     )
+    day = forms.DateField(
+        required=False,
+        label="Dan",
+        widget=forms.DateInput(
+            attrs={
+                "class": "bp-input bp-date col-md-1",
+                "id": "filter-day",
+                "type": "date",
+            },
+            format="%Y-%m-%d",
+        ),
+    )
     month = forms.ChoiceField(
         required=False,
         label="Mjesec",

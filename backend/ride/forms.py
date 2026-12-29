@@ -122,6 +122,13 @@ class RideForm(forms.ModelForm):
                     "role": "switch",
                 }
             ),
+            "driver_report": forms.CheckboxInput(
+                attrs={
+                    "class": "form-check-input",
+                    "id": "driver_report",
+                    "role": "switch",
+                }
+            ),
             "alert_enabled": forms.CheckboxInput(
                 attrs={
                     "class": "form-check-input",

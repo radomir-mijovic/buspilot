@@ -89,7 +89,7 @@
                                 </div>
                                 <div class="col-md-3">
                                     <div class="form-check form-switch bp-switch">
-                                        {{ form.alert_enabled}}
+                                        {{ form.alert_enabled }}
                                         <label class="form-check-label"
                                                for="autoSizingCheck"
                                                data-key="t-is-invoiced">Alert</label>
@@ -130,6 +130,12 @@
                                 <div class="col-md-6">
                                     <label for="guides" class="form-label" data-key="t-select-guides">Izaberite Vodiče</label>
                                     {{ form.guides }}
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check form-switch bp-switch">
+                                        {{ form.driver_report }}
+                                        <label class="form-check-label" for="autoSizingCheck" data-key="t-is-paid">Zapis kilometara i troskova</label>
+                                    </div>
                                 </div>
                                 <div class="align-items-center d-flex">
                                     <h4 class="card-title mb-0 flex-grow-1" data-key="t-ride-form">Putni nalog</h4>
