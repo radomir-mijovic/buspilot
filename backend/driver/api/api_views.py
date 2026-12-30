@@ -23,9 +23,9 @@ from .serializers import (
 
 
 class DriverDetailViewSet(viewsets.ReadOnlyModelViewSet):
+    permission_classes = [IsAuthenticated, AdminPermission]
     serializer_class = DriverDetailSerializer
     queryset = Driver.objects.all()
-    permission_classes = [IsAuthenticated, AdminPermission]
 
     @action(methods=["GET"], detail=False, url_path="expiring-documents")
     def expiring_documents(self, request, *args, **kwargs):
@@ -35,8 +35,8 @@ class DriverDetailViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class DriverPortalViewSet(viewsets.ReadOnlyModelViewSet):
-    serializer_class = DriverRidesSerializer
     permission_classes = [BaseUserDriverPermission]
+    serializer_class = DriverRidesSerializer
 
     def get_queryset(self):
         qs = self.driver.rides_from_today_and_on.select_related(

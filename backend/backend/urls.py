@@ -20,6 +20,7 @@ urlpatterns = [
     path("", include("ride.urls")),
     path("api/auth/", include("auth.api.urls")),
     path("api/", include("driver.api.urls")),
+    path("api/", include("payment_list.api.urls")),
     path("api/", include("ride.api.urls")),
     path("api/", include("vehicle.api.urls")),
     path("api/", include("requestdemo.api.urls"))

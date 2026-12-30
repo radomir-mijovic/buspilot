@@ -30,6 +30,13 @@ VALID_FILE_EXTENSIONS = [
 ]
 
 
+class DateModelMixin(models.Model):
+    date = models.DateField()
+
+    class Meta:
+        abstract = True
+
+
 class CreatedUpdatedAtTimestampMixin(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
