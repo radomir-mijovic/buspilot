@@ -40,6 +40,7 @@ class PaymentDriverSerializer(serializers.ModelSerializer):
 
 
 class PaymentDriverFormSerializer(PaymentDriverSerializer):
+    laps = serializers.IntegerField(default=1)
     report = serializers.SlugRelatedField(
         slug_field="id", queryset=PaymentDriverReport.objects.all()
     )
@@ -75,11 +76,3 @@ class PaymentDriverReportListSerializer(serializers.ModelSerializer):
             "total_payed_to_driver",
             "total_amount",
         ]
-
-
-class PaymentDriverReportSerializer(serializers.ModelSerializer):
-    payments_driver = PaymentDriverSerializer(many=True)
-
-    class Meta:
-        model = PaymentDriverReport
-        fields = ["id", "note", "payments_driver"]

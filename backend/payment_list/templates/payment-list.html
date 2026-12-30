@@ -3,9 +3,20 @@
 {% block title %}
     Platne liste
 {% endblock title %}
+{% block extra_css %}
+    <style>
+        /* 70px fixed topbar + 45px horizontal menu, without Velzon's extra gap */
+        /* .page-content.payment-list-content: one class more specific than Velzon's rule,
+           needed because extra_css loads before app.min.css in base.html */
+        [data-layout="horizontal"] .page-content.payment-list-content {
+            margin-top: 0;
+            padding-top: 115px;
+        }
+    </style>
+{% endblock extra_css %}
 {% block content %}
     <div class="main-content">
-        <div class="page-content">
+        <div class="page-content payment-list-content">
             <div class="container-fluid">
                 <div id="paymentListPage"></div>
             </div>

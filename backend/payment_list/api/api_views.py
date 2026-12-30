@@ -21,7 +21,6 @@ from auth.permissions import AdminPermission
 from payment_list.api.serializers import (
     PaymentDriverFormSerializer,
     PaymentDriverReportListSerializer,
-    PaymentDriverReportSerializer,
     PaymentDriverSerializer,
     PaymentPayedToAccountFormSerializer,
     PaymentPayedToAccountSerializer,
@@ -88,11 +87,6 @@ class PaymentDriverReportViewSet(viewsets.ReadOnlyModelViewSet):
         if month := params.get("month"):
             qs = qs.filter(date__month=int(month))
         return qs
-
-    def get_serializer_class(self):
-        if self.action in ["retrieve"]:
-            return PaymentDriverReportSerializer
-        return self.serializer_class
 
     @action(methods=["GET"], detail=True, url_path="driver-payments")
     def driver_payments(self, request, *args, **kwargs):
