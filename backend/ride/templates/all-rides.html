@@ -64,6 +64,7 @@
                         <div class="bp-filter__actions">
                             <button type="submit" class="bp-btn bp-btn--primary">Filtriraj</button>
                             {% if request.GET %}<a href="{{ request.path }}" class="bp-btn bp-btn--ghost">Poništi</a>{% endif %}
+                            <button type="button" class="bp-btn bp-btn--soft" id="print-rides">Štampaj</button>
                         </div>
                     </form>
                     {% include "partials/rides-tables.html" %}
@@ -125,6 +126,53 @@
 
         d.querySelector(".sheet").textContent = text
 
+
+        w.onafterprint = () => w.close();
+        w.focus();
+        w.print();
+    });
+    </script>
+    <script>
+    // Print all rides currently shown (after filtering) as one table
+    document.getElementById("print-rides")?.addEventListener("click", function () {
+        const rows = document.querySelectorAll("template.ride-print-row");
+        if (!rows.length) return;
+
+        const w = window.open("", "_blank", "width=1100,height=800");
+        w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Vožnje</title>
+            <style>
+                @page { size: A4 portrait; margin: 1cm; }
+                body { font-family: Arial, sans-serif; font-size: 11px; color: #000; margin: 0; }
+                table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+                th, td { border: 1px solid #000; padding: 6px 8px; vertical-align: middle; }
+                th { background: #eee; font-size: 10px; text-transform: uppercase; text-align: left; }
+                thead { display: table-header-group; }
+                tr { page-break-inside: avoid; }
+                .date { width: 13%; text-align: center; }
+                .client { width: 20%; }
+                .details { width: 47%; text-align: center; white-space: pre-wrap; }
+                .vehicle { width: 20%; }
+                .title { font-weight: bold; }
+                .muted { color: #444; }
+                .tag { display: inline-block; border: 1px solid #000; padding: 0 4px; margin: 2px 2px 0 0; font-weight: bold; }
+            </style>
+            </head><body>
+                <table>
+                    <thead><tr>
+                        <th class="date">Datum</th>
+                        <th class="client">Za koga</th>
+                        <th class="details">Rezervacija</th>
+                        <th class="vehicle">Vozilo / vozač</th>
+                    </tr></thead>
+                    <tbody></tbody>
+                </table>
+            </body></html>`);
+        w.document.close();
+
+        const tbody = w.document.querySelector("tbody");
+        rows.forEach(function (tpl) {
+            tbody.appendChild(w.document.importNode(tpl.content, true));
+        });
 
         w.onafterprint = () => w.close();
         w.focus();

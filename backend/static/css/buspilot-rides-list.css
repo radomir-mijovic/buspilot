@@ -350,6 +350,19 @@
   color: var(--bp-ink);
 }
 
+/* soft blue: between the solid primary (Filtriraj) and grey ghost (Poništi) */
+.bp-btn--soft {
+  background: var(--bp-accent-bg);
+  color: var(--bp-accent-ink);
+  border-color: var(--bp-accent-line);
+}
+
+.bp-btn--soft:hover {
+  background: var(--bp-accent);
+  color: #fff;
+  border-color: var(--bp-accent);
+}
+
 .bp-select {
   width: fit-content;
   padding: 10px;

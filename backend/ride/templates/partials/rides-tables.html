@@ -238,6 +238,35 @@
                 </p>
             </div>
         </div>
+        {# Hidden row for the "Štampaj" list print in all-rides.html; never displayed #}
+        <template class="ride-print-row">
+            <tr>
+                <td class="date">
+                    {{ ride.start_date|date:"d.m.Y." }}
+                    {% if ride.end_date and ride.end_date != ride.start_date %}<br>– {{ ride.end_date|date:"d.m.Y." }}{% endif %}
+                    {% if ride.start_time %}<br><strong>{{ ride.start_time|time:"H:i" }}</strong>{% endif %}
+                </td>
+                <td class="client">
+                    <div class="title">{{ ride.agency.name|default:ride.agency_char }}</div>
+                    {% if ride.title %}<div>{{ ride.title }}</div>{% endif %}
+                </td>
+                <td class="details">{% if ride.start_location or ride.end_location %}<strong>{{ ride.start_location }}{% if ride.end_location %} – {{ ride.end_location }}{% endif %}</strong>
+{% endif %}{{ ride.dispatch_sheet }}</td>
+                <td class="vehicle">
+                    {% for v in ride.vehicles.all %}
+                        <div>{{ v }}</div>
+                    {% empty %}
+                        {% if ride.bus_type %}<div>{{ ride.bus_type }}</div>{% endif %}
+                    {% endfor %}
+                    {% for d in ride.drivers.all %}<div class="muted">{{ d.first_name }} {{ d.last_name }}</div>{% endfor %}
+                    {% if ride.passengers_num %}<span class="tag">PAX {{ ride.passengers_num }}</span>{% endif %}
+                    {% if ride.water_required %}<span class="tag">VODA</span>{% endif %}
+                    {% if ride.payment_type == 100 %}
+                        <span class="tag">KEŠ{% if ride.price %} {{ ride.price }}{% endif %}</span>
+                    {% endif %}
+                </td>
+            </tr>
+        </template>
         {% include "partials/add-ride-document-modal.html" with ride_pk=ride.pk %}
     {% endfor %}
 </div>
