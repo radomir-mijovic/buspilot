@@ -1,40 +1,99 @@
+// page title, same as the payment list title
 .h2 {
-  text-align: center;
+  margin: 0 0 4px;
+  font-family: var(--bp-display);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--bp-ink);
 }
 
+// driver name under the title
 .h3 {
-  text-align: center;
-  margin: 0 0 3rem 0;
+  margin: 0 0 20px;
+  font-family: var(--bp-display);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--bp-ink-2);
 }
 
+// = .card2 + .tw on the dashboard
 .tableLayout {
-  overflow-y: auto;
+  overflow-x: auto;
+  background: var(--bp-surface);
+  border: 1px solid var(--bp-line);
+  border-radius: var(--bp-r-lg);
+  box-shadow: var(--bp-shadow-sm);
 }
 
 .table {
-  background: #FFFFFF;
-  min-width: 100rem;
-  border-radius: 15px;
+  min-width: 900px;
 }
 
+// = table.t2 tbody tr / td
+// columns: Opis, Relacija, Krugovi, Agencija, Vozilo, Akontacija, Iznos
 .tableRow {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  padding: 15px;
+  grid-template-columns: 1.6fr 1.6fr 0.7fr 1.2fr 1.2fr 1fr 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--bp-line-soft);
+  transition: background 0.12s;
 
-  &>p {
+  &:last-child {
+    border-bottom: none;
+  }
+
+  & > p {
     margin: 0;
-    font-size: 1rem;
+    padding: 15px 18px;
+    font-size: 14px;
+    color: var(--bp-ink-2);
+  }
+
+  // description = .ride
+  & > p:first-child {
+    font-family: var(--bp-display);
+    font-weight: 600;
+    font-size: 14.5px;
+    letter-spacing: -0.01em;
+    color: var(--bp-ink);
+  }
+
+  // number columns: Krugovi (3), Akontacija (6), Iznos (7)
+  & > p:nth-child(3),
+  & > p:nth-child(6),
+  & > p:nth-child(7) {
+    text-align: right;
+    font-family: var(--bp-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--bp-ink);
+  }
+
+  // rows are not clickable here, so only a light highlight without the blue bar
+  &:not(.tableHead):hover {
+    background: var(--bp-surface-2);
   }
 }
 
+// = table.t2 thead th
 .tableHead {
-  border-bottom: 1px solid var(--bp-ink-2);
+  background: var(--bp-surface-2);
+  border-bottom: 1px solid var(--bp-line);
 
-  &>p {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 600;
+  & > p,
+  & > p:first-child,
+  & > p:nth-child(3),
+  & > p:nth-child(6),
+  & > p:nth-child(7) {
+    padding: 13px 18px;
+    font-family: var(--bp-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bp-ink-3);
+    white-space: nowrap;
   }
 }
 
@@ -99,12 +158,11 @@
 }
 
 .form {
-
-  margin: 3rem 0;
+  margin: 0 0 20px;
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
-  gap: 1rem;
-
+  gap: 12px;
 }
 
 .input {
@@ -167,4 +225,16 @@
 .inputContainer {
   display: flex;
   flex-direction: column;
+  gap: 6px;
+
+  // labels styled like the table headers
+  label {
+    margin: 0;
+    font-family: var(--bp-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bp-ink-3);
+  }
 }
