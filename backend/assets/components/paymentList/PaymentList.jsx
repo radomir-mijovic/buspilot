@@ -29,12 +29,14 @@ const PaymentList = () => {
   const [month, setMonth] = useState(String(new Date().getMonth() + 1));
   const [reportId, setReportId] = useState();
   const [response, setResponse] = useState({});
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     const fetchReports = async () => {
       const params = new URLSearchParams();
       if (year) params.set("year", year);
       if (month) params.set("month", month);
+      if (search) params.set("search", search)
 
       await api
         .get(`/api/payment-driver-reports?${params}`)
@@ -44,7 +46,7 @@ const PaymentList = () => {
         .catch((err) => console.log(err));
     };
     fetchReports();
-  }, [year, month, response]);
+  }, [year, month, response, search]);
 
   if (!reports) {
     return <h1>Loading...</h1>;
@@ -94,6 +96,15 @@ const PaymentList = () => {
             </option>
           ))}
         </select>
+      </div>
+      <div>
+        <input
+          className={styles.select}
+          type="text"
+          value={search}
+          placeholder="Ime ili prezime"
+          onChange={(e) => setSearch(e.target.value)}
+        />
       </div>
       <div className={styles.tableLayout}>
         <div className={styles.table}>

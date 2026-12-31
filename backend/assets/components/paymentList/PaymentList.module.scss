@@ -4,7 +4,6 @@
   gap: 16px;
 }
 
-// card title style, left-aligned like the dashboard cards
 .h2 {
   margin: 0;
   font-family: var(--bp-display);
@@ -14,7 +13,6 @@
   color: var(--bp-ink);
 }
 
-// = .card2 + .tw on the dashboard
 .tableLayout {
   overflow-x: auto;
   background: var(--bp-surface);
@@ -27,7 +25,6 @@
   min-width: 900px;
 }
 
-// = table.t2 tbody tr / td
 .tableRow {
   display: grid;
   grid-template-columns: 1.4fr repeat(5, 1fr) 1.6fr;
@@ -46,7 +43,6 @@
     color: var(--bp-ink-2);
   }
 
-  // driver name = .ride
   & > p:first-child {
     font-family: var(--bp-display);
     font-weight: 600;
@@ -55,7 +51,6 @@
     color: var(--bp-ink);
   }
 
-  // amount columns (2-6): right-aligned monospace, digits line up
   & > p:nth-child(n + 2):nth-child(-n + 6) {
     text-align: right;
     font-family: var(--bp-mono);
@@ -64,21 +59,18 @@
     color: var(--bp-ink);
   }
 
-  // note = .note-cell
   & > p:last-child {
     font-size: 13.5px;
     line-height: 1.5;
     color: var(--bp-ink-3);
   }
 
-  // row hover with the blue bar on the left
   &:not(.tableHead):hover {
     background: var(--bp-accent-bg);
     box-shadow: inset 3px 0 0 var(--bp-accent);
   }
 }
 
-// = table.t2 thead th
 .tableHead {
   background: var(--bp-surface-2);
   border-bottom: 1px solid var(--bp-line);

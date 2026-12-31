@@ -51,7 +51,7 @@ class PaymentDriverReportViewSet(viewsets.ReadOnlyModelViewSet):
             PaymentPayedToAccount.objects.filter(report=OuterRef("pk"))
         )
 
-        return (
+        qs = (
             qs.annotate(
                 total_amount=Coalesce(
                     Subquery(self._sum(payments, "amount"), output_field=money), zero
@@ -76,6 +76,14 @@ class PaymentDriverReportViewSet(viewsets.ReadOnlyModelViewSet):
             )
         )
 
+        if search := self.request.query_params.get("search"):
+            qs = qs.filter(
+                Q(driver__first_name__icontains=search)
+                | Q(driver__last_name__icontains=search)
+            )
+
+        return qs.order_by("driver__last_name")
+
     @staticmethod
     def _sum(qs, field: str):
         return qs.values("report").annotate(total=Sum(field)).values("total")
@@ -86,6 +94,7 @@ class PaymentDriverReportViewSet(viewsets.ReadOnlyModelViewSet):
             qs = qs.filter(date__year=int(year))
         if month := params.get("month"):
             qs = qs.filter(date__month=int(month))
+
         return qs
 
     @action(methods=["GET"], detail=True, url_path="driver-payments")
