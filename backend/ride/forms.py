@@ -1,9 +1,18 @@
 from django import forms
+from django.core.validators import FileExtensionValidator
+
+from common.forms import MultipleFileField
+from common.models import VALID_FILE_EXTENSIONS
 
 from .models import Ride
 
 
 class RideForm(forms.ModelForm):
+    documents = MultipleFileField(
+        required=False,
+        validators=[FileExtensionValidator(allowed_extensions=VALID_FILE_EXTENSIONS)],
+    )
+
     def __init__(self, *args, **kwargs) -> None:
         company = kwargs.pop("company", None)
         super().__init__(*args, **kwargs)
@@ -203,7 +212,6 @@ class RideForm(forms.ModelForm):
                     "class": "form-select",
                 },
             ),
-
             "dispatch_sheet": forms.Textarea(
                 attrs={
                     "class": "form-control",

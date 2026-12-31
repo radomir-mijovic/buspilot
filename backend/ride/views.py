@@ -16,6 +16,7 @@ from auth.decorators import admin_permission_required
 from company.mixins import CompanyRequestMixin, SetCompanyInKwargsMixin
 from ride.documents.forms import RideDocumentUploadForm
 from ride.filters import RideFilterForm
+from ride.services import save_ride_documents
 
 from .forms import RideConfirmForm, RideForm
 from .mixins import RideQueryFilterMixin, RidesCountMixin
@@ -113,11 +114,15 @@ class RideCreateView(
 
     def form_valid(self, form: BaseModelForm) -> HttpResponse:
         form.instance.company = self.company
-        form.save()
+        ride = form.save()
+        save_ride_documents(
+            ride=ride,
+            company=self.company,
+            files=form.cleaned_data["documents"],
+        )
         return redirect("ride:ride_list")
 
     def form_invalid(self, form: ModelForm) -> HttpResponse:
-        # logger.warning(form.errors.as_json())
         return super().form_invalid(form)
 
 
@@ -136,6 +141,19 @@ class RideUpdateView(
     model = Ride
     context_object_name = "ride"
     success_url = reverse_lazy("ride:ride_list")
+
+    def form_valid(self, form: BaseModelForm) -> HttpResponse:
+        ride = form.save()
+        save_ride_documents(
+            ride=ride,
+            company=self.company,
+            files=form.cleaned_data["documents"],
+        )
+        return redirect("ride:ride_list")
+
+    def form_invalid(self, form: ModelForm) -> HttpResponse:
+        messages.error(self.request, form.errors.as_json())
+        return super().form_invalid(form)
 
 
 @method_decorator(

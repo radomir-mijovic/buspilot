@@ -163,3 +163,31 @@
 .flatpickr-current-month {
   font-family: var(--bp-display) !important;
 }
+
+/* Chosen files under the ride form's documents input */
+.documents-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--bp-mono, monospace);
+  font-size: 12px;
+  color: var(--bp-ink-2, #555);
+}
+.documents-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+.documents-list__remove {
+  border: 0;
+  background: none;
+  padding: 0 4px;
+  font-size: 16px;
+  line-height: 1;
+  color: #c7342b;
+  cursor: pointer;
+}
+.documents-list__remove:hover {
+  opacity: 0.7;
+}
