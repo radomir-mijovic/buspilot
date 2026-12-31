@@ -12,6 +12,9 @@ from ..models import PaymentDriver, PaymentDriverReport, PaymentPayedToAccount
 class PaymentDriverReportFactory(DjangoModelFactory):
     class Meta:
         model = PaymentDriverReport
+        # Creating a Driver already creates its empty report (driver post_save signal),
+        # so reuse that report instead of inserting a second one for the same driver.
+        django_get_or_create = ("driver",)
 
     driver = factory.SubFactory(DriverFactory)
 

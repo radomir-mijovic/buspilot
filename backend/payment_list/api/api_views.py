@@ -71,7 +71,7 @@ class PaymentDriverReportViewSet(viewsets.ReadOnlyModelViewSet):
             )
             .annotate(
                 left_to_pay=ExpressionWrapper(
-                    F("total_amount") - F("total_payed_to_driver"), output_field=money
+                    ( F("total_amount") - F("total_payed_to_driver") ), output_field=money
                 ),
             )
         )
