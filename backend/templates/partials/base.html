@@ -23,8 +23,13 @@
         <!-- App favicon -->
         <link rel="icon"
               type="image/svg+xml"
-              href="{% static 'images/buspilot-favicon.svg' %}">
-        <link rel="shortcut icon" href="{% static 'images/favicon.ico' %}">
+              href="{% static 'images/buspilot-favicon.svg' %}?v=2">
+        <link rel="icon"
+              type="image/png"
+              sizes="32x32"
+              href="{% static 'images/favicon-32.png' %}?v=2">
+        <link rel="apple-touch-icon"
+              href="{% static 'images/favicon-180.png' %}?v=2">
         {% vite_hmr_client %}
         {% vite_react_refresh %}
         {% block css %}
