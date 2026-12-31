@@ -251,7 +251,7 @@
                     {% if ride.title %}<div>{{ ride.title }}</div>{% endif %}
                 </td>
                 <td class="details">{% if ride.start_location or ride.end_location %}<strong>{{ ride.start_location }}{% if ride.end_location %} – {{ ride.end_location }}{% endif %}</strong>
-{% endif %}{{ ride.dispatch_sheet }}</td>
+{% endif %}{{ ride.dispatch_sheet|default:ride.description }}</td>
                 <td class="vehicle">
                     {% for v in ride.vehicles.all %}
                         <div>{{ v }}</div>
