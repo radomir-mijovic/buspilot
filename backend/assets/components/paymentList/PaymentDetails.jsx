@@ -34,6 +34,7 @@ const PaymentDetails = ({
   const [report, setReport] = useState(null);
   const [payments, setPayments] = useState([]);
   const [payedToAccount, setPayedToAccount] = useState("");
+  const [isDeleted, setIsDeleted] = useState(false);
 
   useEffect(() => {
     setPayedToAccount(report?.payed_to_driver ?? "");
@@ -70,7 +71,16 @@ const PaymentDetails = ({
 
     fetchPayemnts();
     fetchReport();
-  }, [year, month, response]);
+  }, [year, month, response, isDeleted]);
+
+  const deleteRow = async (id) => {
+    await api
+      .delete(`/api/payment-driver/${id}/`)
+      .then(() => {
+        setIsDeleted((prev) => !prev);
+      })
+      .catch((err) => console.log(err));
+  };
 
   const onSubmitReport = async (e) => {
     e.preventDefault();
@@ -296,6 +306,7 @@ const PaymentDetails = ({
             <p>Vozilo</p>
             <p>Akontacija</p>
             <p>Iznos</p>
+            <p>Obriši</p>
           </div>
           {payments?.map((r) => {
             return (
@@ -307,6 +318,26 @@ const PaymentDetails = ({
                 <p>{r.vehicle}</p>
                 <p>{r.down_payment} €</p>
                 <p>{r.amount} €</p>
+                <p>
+                  <svg
+                    onClick={() => deleteRow(r.id)}
+                    style={{ cursor: "pointer" }}
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="#ec4764"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 7h16" />
+                    <path d="M10 11v6M14 11v6" />
+                    <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" />
+                    <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                  </svg>
+                </p>
               </div>
             );
           })}

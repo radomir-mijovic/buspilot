@@ -1,4 +1,3 @@
-// page title, same as the payment list title
 .h2 {
   margin: 0 0 4px;
   font-family: var(--bp-display);
@@ -8,7 +7,6 @@
   color: var(--bp-ink);
 }
 
-// driver name under the title
 .h3 {
   margin: 0 0 20px;
   font-family: var(--bp-display);
@@ -17,7 +15,6 @@
   color: var(--bp-ink-2);
 }
 
-// = .card2 + .tw on the dashboard
 .tableLayout {
   overflow-x: auto;
   background: var(--bp-surface);
@@ -30,11 +27,9 @@
   min-width: 900px;
 }
 
-// = table.t2 tbody tr / td
-// columns: Opis, Relacija, Krugovi, Agencija, Vozilo, Akontacija, Iznos
 .tableRow {
   display: grid;
-  grid-template-columns: 1.6fr 1.6fr 0.7fr 1.2fr 1.2fr 1fr 1fr;
+  grid-template-columns: 1.6fr 1.6fr 0.7fr 1.2fr 1.2fr 1fr 1fr .4fr;
   align-items: center;
   border-bottom: 1px solid var(--bp-line-soft);
   transition: background 0.12s;
@@ -50,7 +45,6 @@
     color: var(--bp-ink-2);
   }
 
-  // description = .ride
   & > p:first-child {
     font-family: var(--bp-display);
     font-weight: 600;
@@ -59,7 +53,6 @@
     color: var(--bp-ink);
   }
 
-  // number columns: Krugovi (3), Akontacija (6), Iznos (7)
   & > p:nth-child(3),
   & > p:nth-child(6),
   & > p:nth-child(7) {
@@ -70,13 +63,11 @@
     color: var(--bp-ink);
   }
 
-  // rows are not clickable here, so only a light highlight without the blue bar
   &:not(.tableHead):hover {
     background: var(--bp-surface-2);
   }
 }
 
-// = table.t2 thead th
 .tableHead {
   background: var(--bp-surface-2);
   border-bottom: 1px solid var(--bp-line);
